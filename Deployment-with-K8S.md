@@ -28,7 +28,14 @@ minikube   Ready    control-plane   59s   v1.26.3
 ```
 
 ## Step 1 :: Architecture to deploy service
-
+```mermaid
+graph TD;
+    Client-->Ingress;
+    Ingress-->Service;
+    Service-->Pod1;
+    Service-->Pod2;
+    Service-->Pod3;
+```
 
 ## Step 2 :: Create Manifest file of K8s
 
