@@ -5,9 +5,7 @@
 ## Step 0 :: Start K8s cluster with minikube
 ```
 $minikube start
-
-$minikube status    
-                        
+$minikube status                          
 minikube
 type: Control Plane
 host: Running
@@ -31,19 +29,55 @@ minikube   Ready    control-plane   59s   v1.26.3
 
 Deployment
 ```
+$cd k8s
+$kubectl apply -f hello-deployment.yml
+$kubectl get pod,deploy,rs
+
+$kubectl get pod          
+NAME                              READY   STATUS    RESTARTS   AGE
+springboot-app-77754ff459-g2hfw   1/1     Running   0          14s
+springboot-app-77754ff459-kplns   1/1     Running   0          14s
+springboot-app-77754ff459-m9hlt   1/1     Running   0          14s
 ```
 
 Service
 ```
+$kubectl apply -f hello-service.yml
+
+$kubectl get svc
+NAME            TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+hello-service   ClusterIP   10.100.122.79   <none>        8080/TCP   39s
+kubernetes      ClusterIP   10.96.0.1       <none>        443/TCP    15m
 ```
 
 ## Step 3 :: Create Ingress Controller
 * Route traffic from outside
+
+Enable ingress in minikube
 ```
+$minikube addons enable ingress
 ```
 
-## Testing
+Create ingress controller
 ```
+$kubectl apply -f ingress.yml
+
+$kubectl get ingress  
+NAME           CLASS   HOSTS   ADDRESS        PORTS   AGE
+demo-ingress   nginx   *       192.168.49.2   80      2m24s
+
+```
+
+## [K8s dashboard UI](https://minikube.sigs.k8s.io/docs/handbook/dashboard/)
+```
+$minikube dashboard --url
+```
+
+## Delete all resources
+```
+$kubectl delete -f hello-deployment.yml
+$kubectl delete -f hello-service.yml
+$kubectl delete -f ingress.yml
 ```
 
 
