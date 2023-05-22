@@ -73,6 +73,9 @@ Access with url = http://127.0.0.1:8080/hello/somkiat
 Enable ingress in minikube
 ```
 $minikube addons enable ingress
+
+// Start tunnel
+$minikube tunnel
 ```
 
 Create ingress controller
@@ -83,7 +86,10 @@ $kubectl get ingress
 NAME           CLASS   HOSTS   ADDRESS        PORTS   AGE
 demo-ingress   nginx   *       192.168.49.2   80      2m24s
 
+$kubectl describe ingress demo-ingress
 ```
+
+Access with url = http://127.0.0.1:8080/service1/hello/somkiat
 
 ## [K8s dashboard UI](https://minikube.sigs.k8s.io/docs/handbook/dashboard/)
 ```
