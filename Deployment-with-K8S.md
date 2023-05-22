@@ -57,6 +57,10 @@ kubernetes      ClusterIP   10.96.0.1       <none>        443/TCP    15m
 
 Forward port
 ```
+$minikube service hello-service --url
+
+or
+
 $kubectl port-forward service/hello-service 8080:8080
 ```
 
