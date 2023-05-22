@@ -103,4 +103,10 @@ $kubectl delete -f hello-service.yml
 $kubectl delete -f ingress.yml
 ```
 
+## Delele minikube cluster
+```
+$minikube stop
+$minikube delete --all
+```
+
 
