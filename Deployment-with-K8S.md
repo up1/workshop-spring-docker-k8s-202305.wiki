@@ -14,6 +14,11 @@ apiserver: Running
 kubeconfig: Configured
 ```
 
+Cluster information
+```
+$kubectl cluster-info
+```
+
 Get nodes
 ```
 $kubectl get node
