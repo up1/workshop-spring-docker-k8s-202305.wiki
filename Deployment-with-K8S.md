@@ -50,6 +50,14 @@ hello-service   ClusterIP   10.100.122.79   <none>        8080/TCP   39s
 kubernetes      ClusterIP   10.96.0.1       <none>        443/TCP    15m
 ```
 
+Forward port
+```
+$kubectl port-forward service/hello-service 8080:8080
+```
+
+Access with url = http://127.0.0.1:8080/hello/somkiat
+
+
 ## Step 3 :: Create Ingress Controller
 * Route traffic from outside
 
